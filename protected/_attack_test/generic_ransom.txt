@@ -1,0 +1,12 @@
+
+WARNING: ALL YOUR FILES HAVE BEEN ENCRYPTED!
+Your documents, photos, databases are now inaccessible.
+DO NOT try to decrypt them yourself.
+To restore access:
+1. Send 0.5 bitcoin to wallet: bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh
+2. Download Tor Browser at https://www.torproject.org
+3. Visit our onion site for the decryption key
+Your unique ID: VLT-29381-RANSOM
+WARNING: vssadmin delete shadows has been executed
+Files encrypted with AES-256 military-grade encryption
+Time remaining: 72 hours

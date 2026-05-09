@@ -1,0 +1,179 @@
+##############################################################################
+# VaultShield — Docker Compose Orchestration
+# Production-grade ransomware detection, prevention & file recovery platform
+##############################################################################
+
+version: "3.9"
+
+x-common-env: &common-env
+  DJANGO_SETTINGS_MODULE: vaultshield.settings
+  DATABASE_URL: postgres://vaultshield:vaultshield_secret@postgres:5432/vaultshield
+  REDIS_URL: redis://redis:6379/0
+  CELERY_BROKER_URL: redis://redis:6379/1
+  CELERY_RESULT_BACKEND: redis://redis:6379/2
+  ROCKSDB_PATH: /data/rocksdb
+  DAG_DATA_PATH: /data/dag
+  CHUNK_STORE_PATH: /data/chunks
+  SECRET_KEY: "change-me-in-production-use-django-secret-key-generator"
+  ALLOWED_HOSTS: "*"
+  DEBUG: "false"
+  PYTHONUNBUFFERED: "1"
+
+services:
+  # ═══════════════════════════════════════════════════════════════
+  # DATA STORES
+  # ═══════════════════════════════════════════════════════════════
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vaultshield
+      POSTGRES_USER: vaultshield
+      POSTGRES_PASSWORD: vaultshield_secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaultshield"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --maxmemory 512mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ═══════════════════════════════════════════════════════════════
+  # BACKEND SERVICES
+  # ═══════════════════════════════════════════════════════════════
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             daphne -b 0.0.0.0 -p 8000 vaultshield.asgi:application"
+    environment:
+      <<: *common-env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app
+      - chunkstore:/data/chunks
+      - dagdata:/data/dag
+      - rocksdata:/data/rocksdb
+      - protected:/protected
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # Privileged mode required for eBPF probes on Linux hosts
+    privileged: true
+    cap_add:
+      - SYS_ADMIN
+      - NET_ADMIN
+
+  celery-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: celery -A vaultshield worker -l info -c 4 -Q default,threats,recovery,snapshots
+    environment:
+      <<: *common-env
+    volumes:
+      - ./:/app
+      - chunkstore:/data/chunks
+      - dagdata:/data/dag
+      - rocksdata:/data/rocksdb
+      - protected:/protected
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery-beat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: celery -A vaultshield beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    environment:
+      <<: *common-env
+    volumes:
+      - ./:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # ═══════════════════════════════════════════════════════════════
+  # FRONTEND
+  # ═══════════════════════════════════════════════════════════════
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_URL: http://localhost:8000
+      VITE_WS_URL: ws://localhost:8000
+    depends_on:
+      - api
+
+  # ═══════════════════════════════════════════════════════════════
+  # MONITORING (optional but production-ready)
+  # ═══════════════════════════════════════════════════════════════
+
+  flower:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: celery -A vaultshield flower --port=5555
+    environment:
+      <<: *common-env
+    ports:
+      - "5555:5555"
+    depends_on:
+      - redis
+      - celery-worker
+
+volumes:
+  pgdata:
+    driver: local
+  redisdata:
+    driver: local
+  chunkstore:
+    driver: local
+  dagdata:
+    driver: local
+  rocksdata:
+    driver: local
+  protected:
+    driver: local

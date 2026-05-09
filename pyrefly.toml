@@ -1,0 +1,5 @@
+# Pyrefly configuration for VaultShield
+# Points to the virtual environment so all imports resolve correctly
+
+python-interpreter-path = "./venv/bin/python"
+search-path = ["."]

@@ -1,0 +1,18 @@
+QUARTERLY BUDGET REPORT - Q4 2025
+Department: Engineering
+Prepared by: Sarah Chen, VP of Engineering
+
+Category                 | Budget ($)   | Actual ($)   | Variance
+-------------------------|-------------|-------------|----------
+Personnel (Salaries)     | 2,450,000   | 2,380,000   | -70,000
+Cloud Infrastructure     | 890,000     | 912,000     | +22,000
+Software Licenses        | 340,000     | 328,000     | -12,000
+Equipment & Hardware     | 180,000     | 195,000     | +15,000
+Training & Conferences   | 75,000      | 62,000      | -13,000
+Contractor Services      | 420,000     | 445,000     | +25,000
+Miscellaneous            | 45,000      | 38,000      | -7,000
+-------------------------|-------------|-------------|----------
+TOTAL                    | 4,400,000   | 4,360,000   | -40,000
+
+APPROVED: Yes
+CFO Signature: [Digital Signature - James Morrison]

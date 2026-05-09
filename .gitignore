@@ -1,0 +1,44 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.so
+.Python
+env/
+*.log
+
+# Django
+*.db
+*.sqlite3
+media/
+staticfiles/
+*.log
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# ML Models
+*.pkl
+*.h5
+*.pb
+*.onnx
+
+# RocksDB
+.rocksdb/
+chunks/
+*.log
+*.sst
+
+# Docker
+*.pid
+
+# Frontend
+node_modules/
+dist/
+build/

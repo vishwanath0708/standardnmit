@@ -1,0 +1,8 @@
+PatientID,Name,DOB,SSN,Diagnosis,Medications,InsuranceProvider,PolicyNumber
+P-10042,Anderson Maria,1985-03-14,***-**-4521,Type 2 Diabetes,Metformin 500mg,BlueCross,BC-9928441
+P-10043,Williams Robert,1972-11-28,***-**-7832,Hypertension,Lisinopril 10mg,Aetna,AE-5523109
+P-10044,Johnson Sarah,1990-06-02,***-**-1245,Asthma,Albuterol PRN,UnitedHealth,UH-7741823
+P-10045,Brown Michael,1968-09-15,***-**-8834,Coronary Artery Disease,Aspirin 81mg,Cigna,CG-3321908
+P-10046,Davis Emily,1995-01-22,***-**-2291,Depression,Sertraline 50mg,Humana,HM-8823110
+P-10047,Miller James,1978-12-07,***-**-5567,GERD,Omeprazole 20mg,Kaiser,KP-4419283
+P-10048,Wilson Linda,1982-04-30,***-**-9912,Osteoarthritis,Ibuprofen 400mg,Anthem,AN-6612847

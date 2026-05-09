@@ -1,0 +1,11 @@
+# SSH Key Backup - DO NOT DISTRIBUTE
+# Last updated: 2025-12-15
+
+production-web-01: ssh-rsa AAAAB3NzaC1yc2EAAAADAQAB...truncated...admin@prod
+production-db-01:  ssh-rsa AAAAB3NzaC1yc2EAAAADAQAB...truncated...dba@prod  
+staging-app-01:    ssh-rsa AAAAB3NzaC1yc2EAAAADAQAB...truncated...deploy@stg
+ci-runner-01:      ssh-rsa AAAAB3NzaC1yc2EAAAADAQAB...truncated...ci@build
+
+# AWS Root Access Key (ROTATE MONTHLY)
+AKIAIOSFODNN7EXAMPLE
+wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY

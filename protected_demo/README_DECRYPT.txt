@@ -1,0 +1,1 @@
+YOUR FILES HAVE BEEN ENCRYPTED. Send bitcoin to wallet 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa to decrypt your files. All documents photos databases are locked with military grade encryption. Contact us at darkweb.onion address. Recovery key available after payment.
